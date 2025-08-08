@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Ecomas Sender Bot",
+  "version": "0.1.0",
+  "description": "Extensión de envío masivo y chatbot para WhatsApp Web",
+  "permissions": ["storage", "scripting", "activeTab", "tabs"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Ecomas Sender Bot"
+  },
+  "background": {
+    "service_worker": "dist/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["dist/content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
