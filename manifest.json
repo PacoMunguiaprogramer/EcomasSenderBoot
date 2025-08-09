@@ -10,17 +10,18 @@
     "default_title": "Ecomas Sender Bot"
   },
   "background": {
-    "service_worker": "dist/service_worker.js"
-  },
+  "service_worker": "dist/background/service_worker.js"
+},
+
   "content_scripts": [
     {
       "matches": ["https://web.whatsapp.com/*"],
-      "js": ["dist/content_script.js"],
+      "js": ["dist/content/content_script.js"],
       "run_at": "document_idle"
     }
   ],
   "icons": {
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+    "48": "public/icons/icon.png",
+    "128": "public/icons/icon.png"
   }
 }
